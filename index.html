@@ -29,9 +29,12 @@ h1{font-size:20px;margin:6px 0 10px}p{font-size:14px;line-height:1.6;color:#555;
   var t0=Date.now();
   function go(){location.href='naver-whale:'+u;}
   document.getElementById('again').onclick=function(e){e.preventDefault();go();};
-  function bye(){if(Date.now()-t0>800)setTimeout(function(){try{window.close();}catch(e){}},300);}
+  var left=false;
+  function away(){if(Date.now()-t0>300)left=true;window.__left=left;}
+  function bye(){if(left)setTimeout(function(){try{window.close();}catch(e){}},300);}
+  window.addEventListener('blur',away);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)away();else bye();});
   window.addEventListener('focus',bye);
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)bye();});
   setTimeout(function(){document.getElementById('more').style.display='block';},2500);
   go();
 })();
