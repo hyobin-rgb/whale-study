@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>웨일로 여는 중</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f6f7f9;color:#222;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.c{background:#fff;border-radius:16px;padding:32px 28px;max-width:420px;width:88%;box-shadow:0 4px 24px rgba(0,0,0,.08);text-align:center}
+h1{font-size:20px;margin:6px 0 10px}p{font-size:14px;line-height:1.6;color:#555;margin:6px 0}
+.b{display:block;margin:12px 0 0;padding:13px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none}
+.p{background:#00c7ae;color:#fff}.s{background:#eef1f4;color:#333}
+#more{display:none}small{color:#999}
+</style></head><body><div class="c">
+<div style="font-size:40px">🐳</div>
+<h1>웨일에서 스터디를 엽니다</h1>
+<p>크롬이 <b>"네이버 웨일을 여시겠습니까?"</b>라고 물으면<br><b>항상 허용</b>에 체크하고 <b>열기</b>를 누르세요.<br>다음부터는 묻지 않고 바로 웨일로 열립니다.</p>
+<a class="b s" id="again" href="#">웨일로 다시 열기</a>
+<div id="more">
+<p style="margin-top:18px">웨일이 안 열리나요? 웨일이 없으면 설치 후 다시 누르세요.</p>
+<a class="b p" href="https://whale.naver.com/download">웨일 다운로드</a>
+</div>
+<p style="margin-top:16px"><small>웨일이 열렸다면 이 탭은 닫으셔도 됩니다.</small></p>
+</div>
+<script>
+(function(){
+  var DEF='https://study.whaleon.naver.com/detail/c9988f6be9d24eb58069d1394760e978';
+  var u=new URLSearchParams(location.search).get('u')||DEF;
+  if(!/^https:\/\/(web-)?study\.whaleon\.naver\.com\//.test(u))u=DEF;
+  var t0=Date.now();
+  function go(){location.href='naver-whale:'+u;}
+  document.getElementById('again').onclick=function(e){e.preventDefault();go();};
+  function bye(){if(Date.now()-t0>800)setTimeout(function(){try{window.close();}catch(e){}},300);}
+  window.addEventListener('focus',bye);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)bye();});
+  setTimeout(function(){document.getElementById('more').style.display='block';},2500);
+  go();
+})();
+</script></body></html>
